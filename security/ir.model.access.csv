@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_chapter,sale.chapter,model_sale_chapter,base.group_user,1,1,1,1
+access_sale_chapter_template,sale.chapter.template,model_sale_chapter_template,base.group_user,1,1,1,1
+access_sale_chapter_section_template,sale.chapter.section.template,model_sale_chapter_section_template,base.group_user,1,1,1,1
+access_sale_order_line_template,sale.order.line.template,model_sale_order_line_template,base.group_user,1,1,1,1
+access_sale_clause_user,sale.clause user,model_sale_clause,base.group_user,1,1,1,0
+access_sale_chapter_clause_template_user,sale.chapter.clause.template user,model_sale_chapter_clause_template,base.group_user,1,1,1,1

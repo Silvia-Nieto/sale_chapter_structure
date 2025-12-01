@@ -1,0 +1,45 @@
+<odoo>
+  <template id="report_saleorder_document_inherit_chapters" inherit_id="sale.report_saleorder_document">
+    <xpath expr="//tbody" position="replace">
+      <tbody>
+        <!-- Aseguramos que `o` esté disponible -->
+        <t t-set="o" t-value="doc"/>
+        <t t-set="lines" t-value="o.order_line.sorted(key=lambda l: l.sequence)"/>
+        
+        <t t-foreach="lines" t-as="line">
+
+          <!-- CAPÍTULO -->
+          <t t-if="line.display_type == 'line_note'">
+            <tr>
+              <td colspan="99" style="font-size:16px; font-weight:bold; padding-top:10px;">
+                <span t-esc="line.name"/>
+              </td>
+            </tr>
+          </t>
+
+          <!-- SECCIÓN -->
+          <t t-if="line.display_type == 'line_section'">
+            <tr>
+              <td colspan="99" style="font-weight:bold; padding-top:5px;">
+                <span t-esc="line.name"/>
+              </td>
+            </tr>
+          </t>
+
+          <!-- PRODUCTO NORMAL -->
+          <t t-if="not line.display_type">
+            <tr>
+              <td><span t-field="line.product_id"/></td>
+              <td><span t-field="line.name"/></td>
+              <td class="text-right"><span t-field="line.product_uom_qty"/></td>
+              <td><span t-field="line.product_uom"/></td>
+              <td class="text-right"><span t-field="line.price_unit"/></td>
+              <td class="text-right"><span t-field="line.price_subtotal"/></td>
+            </tr>
+    	  </t>
+
+        </t>
+      </tbody>
+    </xpath>
+  </template>
+</odoo>

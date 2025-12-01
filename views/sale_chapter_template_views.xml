@@ -1,0 +1,132 @@
+<odoo>
+    <!-- Acción para abrir plantillas de capítulos -->
+    <record id="action_sale_chapter_templates" model="ir.actions.act_window">
+        <field name="name">Plantillas de Capítulos</field>
+        <field name="res_model">sale.chapter.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menú para plantillas capítulos -->
+    <menuitem id="menu_sale_chapter_templates_root"
+              name="Plantillas Capítulos"
+              parent="sale.menu_sale_config"
+              sequence="90"/>
+
+    <menuitem id="menu_sale_chapter_templates"
+              name="Capítulos"
+              parent="menu_sale_chapter_templates_root"
+              action="action_sale_chapter_templates"/>
+
+    <!-- Vista árbol para plantillas de capítulo -->
+    <record id="view_sale_chapter_template_tree" model="ir.ui.view">
+        <field name="name">sale.chapter.template.tree</field>
+        <field name="model">sale.chapter.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario para plantillas de capítulo -->
+    <record id="view_sale_chapter_template_form" model="ir.ui.view">
+        <field name="name">sale.chapter.template.form</field>
+        <field name="model">sale.chapter.template</field>
+        <field name="arch" type="xml">
+            <form string="Plantilla de Capítulo">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <notebook>
+
+                        <!-- Secciones -->
+                        <page string="Secciones">
+                            <field name="section_ids" context="{'default_chapter_template_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- Cláusulas Particulares -->
+                        <page string="Cláusulas Particulares">
+                            <field name="clause_ids" context="{'default_chapter_template_id': active_id}" mode="tree,form">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="chapter_template_id" invisible="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista formulario de sección -->
+    <record id="view_sale_chapter_section_template_form" model="ir.ui.view">
+        <field name="name">sale.chapter.section.template.form</field>
+        <field name="model">sale.chapter.section.template</field>
+        <field name="arch" type="xml">
+            <form string="Sección Plantilla">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="chapter_template_id" invisible="1"/>
+                    </group>
+                    <field name="line_template_ids" context="{'default_section_template_id': active_id}">
+                        <tree editable="bottom">
+                            <field name="product_id"/>
+                            <field name="product_uom_qty"/>
+                            <field name="price_unit"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista formulario de línea de producto -->
+    <record id="view_sale_order_line_template_form" model="ir.ui.view">
+        <field name="name">sale.order.line.template.form</field>
+        <field name="model">sale.order.line.template</field>
+        <field name="arch" type="xml">
+            <form string="Línea de Producto Plantilla">
+                <sheet>
+                    <group>
+                        <field name="product_id"/>
+                        <field name="product_uom_qty"/>
+                        <field name="price_unit"/>
+                        <field name="section_template_id" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista formulario de cláusula de plantilla -->
+    <record id="view_sale_clause_template_form" model="ir.ui.view">
+        <field name="name">sale.chapter.clause.template.form</field>
+        <field name="model">sale.chapter.clause.template</field>
+        <field name="arch" type="xml">
+            <form string="Cláusula Plantilla">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="chapter_template_id" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,33 @@
+<odoo>
+    <record id="view_sale_chapter_form" model="ir.ui.view">
+        <field name="name">sale.chapter.form</field>
+        <field name="model">sale.chapter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="order_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Secciones">
+                            <field name="section_ids" context="{'default_chapter_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cláusulas Particulares">
+                            <field name="particular_clause_ids" create="false" delete="false">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="content"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
